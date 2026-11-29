@@ -1,35 +1,79 @@
-version: "3.8"
 
 services:
+  # =====================================
+  # HORIZONTAL SCALING - 3 INSTANCE
+  # =====================================
+
   app1:
     build: ./app
+    container_name: ticketgo-app1
     environment:
       - INSTANCE_ID=app1
       - PORT=8000
+    profiles: ["horizontal-3", "horizontal-4"]
 
   app2:
     build: ./app
+    container_name: ticketgo-app2
     environment:
       - INSTANCE_ID=app2
       - PORT=8000
+    profiles: ["horizontal-3", "horizontal-4"]
 
   app3:
     build: ./app
+    container_name: ticketgo-app3
     environment:
       - INSTANCE_ID=app3
       - PORT=8000
+    profiles: ["horizontal-3", "horizontal-4"]
 
-  # TODO: jika kalian melakukan simulasi scale-up (langkah 5 di README),
-  # tambahkan service "app4" di sini dengan pola yang sama, lalu tambahkan
-  # "server app4:8000;" ke upstream block di nginx/nginx.conf.
+  # =====================================
+  # HORIZONTAL SCALING - INSTANCE 4
+  # =====================================
+
+  app4:
+    build: ./app
+    container_name: ticketgo-app4
+    environment:
+      - INSTANCE_ID=app4
+      - PORT=8000
+    profiles: ["horizontal-4"]
+
+  # =====================================
+  # VERTICAL SCALING - 1 INSTANCE
+  # =====================================
+
+  vertical-app:
+    build: ./app
+    container_name: ticketgo-vertical
+    environment:
+      - INSTANCE_ID=app1
+      - PORT=8000
+    cpus: 2.0
+    mem_limit: 1g
+    profiles: ["vertical"]
+
+  # =====================================
+  # NGINX LOAD BALANCER
+  # =====================================
 
   nginx:
     image: nginx:alpine
+    container_name: ticketgo-lb
     ports:
       - "8080:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      - app1
-      - app2
-      - app3
+    profiles: ["horizontal-3", "horizontal-4"]
+
+  vertical-nginx:
+    image: nginx:alpine
+    container_name: ticketgo-vertical-lb
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    profiles: ["vertical"]
+
+//fadhilrizqiadiyatma

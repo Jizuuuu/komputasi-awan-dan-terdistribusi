@@ -1,7 +1,11 @@
 # Jurnal Proses — Tugas 10
 
 ## Setup Nginx & multi-instance
-- Kendala saat konfigurasi upstream: ...
+- Menggunakan Nginx sebagai Load Balancer dengan metode Round Robin.
+- Mengonfigurasi upstream untuk menghubungkan Nginx dengan instance app1, app2, dan app3.
+- Menambahkan app4 untuk simulasi scale-up horizontal.
+- Kendala saat konfigurasi upstream: Pada awalnya konfigurasi docker-compose.yml masih menggunakan konfigurasi vertical scaling sehingga container yang berjalan hanya satu instance. Kendala diperbaiki dengan mengganti konfigurasi menjadi empat instance dan menyesuaikan nginx.conf.
+- Setelah konfigurasi diperbaiki, seluruh empat instance dan Nginx berhasil berjalan.
 
 ## Hasil Load Test Horizontal (3 instance)
 - Distribusi request per instance: ...

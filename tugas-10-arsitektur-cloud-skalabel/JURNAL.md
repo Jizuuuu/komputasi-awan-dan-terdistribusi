@@ -8,7 +8,17 @@
 - Setelah konfigurasi diperbaiki, seluruh empat instance dan Nginx berhasil berjalan.
 
 ## Hasil Load Test Horizontal (3 instance)
-- Distribusi request per instance: ...
+- Total request: 300.
+- Concurrency: 30.
+- Distribusi request per instance:
+  - App1: 100 request (33,33%).
+  - App2: 100 request (33,33%).
+  - App3: 100 request (33,33%).
+- Request berhasil: 300.
+- Request gagal: 0.
+- Total waktu pengujian: 1,11 detik.
+- Rata-rata latensi: 104,19 ms.
+- Latensi P95: 144,59 ms.
 
 ## Hasil Setelah Scale-up (4 instance)
 - Distribusi request per instance: ...

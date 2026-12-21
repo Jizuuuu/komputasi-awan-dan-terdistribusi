@@ -1,42 +1,106 @@
 # Tugas 13 (Pekan 13) — SaaS & Twelve-Factor App
 
-**Materi terkait:** Software as a Service (SaaS), Twelve-Factor App Methodology.
+## Identitas Tugas
 
-## Studi Kasus
+- **Mata Kuliah:** Cloud Computing & Distributed Systems
+- **Tugas:** Tugas 13 - SaaS & Twelve-Factor App
 
-Aplikasi SaaS sering **rusak saat dipindahkan** dari laptop developer ke lingkungan produksi ("kerja di laptop saya, kok di server error?"). Penyebab paling umum: konfigurasi hardcoded, dependency tidak terkunci versinya, dan asumsi lingkungan lokal yang tidak berlaku di server.
+## Deskripsi
 
-## Tugas Kelompok
+Tugas ini membahas penerapan prinsip Twelve-Factor App pada aplikasi Software as a Service (SaaS), khususnya untuk mengatasi permasalahan aplikasi yang berjalan di lingkungan development tetapi mengalami error ketika dipindahkan ke lingkungan production.
 
-Di folder `app/` disediakan **aplikasi contoh yang sengaja melanggar beberapa prinsip Twelve-Factor App** (`bad_app.py`). Tugas kalian:
+Studi kasus menggunakan aplikasi contoh `bad_app.py` yang sengaja dibuat melanggar beberapa prinsip Twelve-Factor App.
 
-1. **Audit** — temukan dan catat pelanggaran terhadap 3 faktor berikut (fokus tugas ini, sesuai arahan materi):
-   - **Factor I — Codebase**: satu codebase yang dilacak di version control, banyak deploy.
-   - **Factor II — Dependencies**: deklarasikan & isolasi dependency secara eksplisit, jangan asumsikan package "sudah pasti ada" di sistem.
-   - **Factor III — Config**: simpan konfigurasi (kredensial, endpoint, feature flag) di **environment variable**, bukan hardcoded di kode.
-2. **Perbaiki** `bad_app.py` menjadi versi yang sesuai Twelve-Factor App — simpan versi perbaikan sebagai `app/fixed_app.py` (biarkan `bad_app.py` apa adanya sebagai bukti "before").
-3. Tulis **laporan audit** (gunakan [`AUDIT-TEMPLATE.md`](AUDIT-TEMPLATE.md)) yang memetakan tiap pelanggaran ke perbaikannya.
+Tujuan pengerjaan adalah melakukan audit, mengidentifikasi pelanggaran, serta memperbaiki aplikasi agar lebih mudah dikonfigurasi dan dijalankan pada lingkungan yang berbeda.
 
-## Petunjuk yang Harus Dicari di `bad_app.py`
+## Faktor yang Diaudit
 
-Tanpa memberi tahu semua jawabannya (kalian yang harus menemukan), berikut kategori masalah yang perlu diwaspadai:
-- Kredensial atau URL database yang ditulis langsung di kode.
-- Dependency yang diimpor tapi tidak dicantumkan versinya di manapun (atau tidak ada `requirements.txt` sama sekali).
-- Asumsi path file lokal (mis. `/Users/nama-developer/...`) yang tidak akan ada di server lain.
+### 1. Factor I - Codebase
 
-## Struktur Submission
+Menggunakan satu codebase yang dikelola melalui version control Git dan repository GitHub. Perubahan kode dapat dilacak melalui commit history.
 
-```
+### 2. Factor II - Dependencies
+
+Mendeklarasikan dependency aplikasi secara eksplisit menggunakan `requirements.txt` dengan versi package yang terkunci.
+
+### 3. Factor III - Config
+
+Memindahkan konfigurasi sensitif dan endpoint dari kode program ke environment variable serta menghilangkan penggunaan path lokal yang hardcoded.
+
+## Implementasi Perbaikan
+
+Perbaikan dilakukan pada file `fixed_app.py` dengan beberapa perubahan:
+
+1. Memindahkan DATABASE_URL ke environment variable.
+2. Memindahkan PAYMENT_API_KEY ke environment variable.
+3. Memindahkan PAYMENT_API_URL ke environment variable.
+4. Mengganti pencatatan log berbasis path lokal dengan modul logging ke standard output.
+5. Menambahkan validasi environment variable.
+6. Menambahkan timeout dan penanganan HTTP error pada request.
+7. Mendeklarasikan dependency aplikasi dalam requirements.txt.
+
+## Struktur Folder
+
+```text
 tugas-13-saas-twelve-factor/
-├── README.md          # Ringkasan hasil audit
-├── AUDIT-TEMPLATE.md   # Isi dan simpan sebagai laporan audit
+│
+├── README.md
+├── AUDIT-TEMPLATE.md
 ├── JURNAL.md
+│
 ├── app/
-│   ├── bad_app.py      # JANGAN diubah - bukti "before"
-│   ├── fixed_app.py     # Versi perbaikan kalian
-│   └── requirements.txt # Dependency dengan versi terkunci (bagian dari perbaikan)
+│   ├── bad_app.py
+│   ├── fixed_app.py
+│   └── requirements.txt
+│
 └── bukti/
+    ├── 04-testing-success.png
+    └── 05-testing-config-error.png
 ```
+
+## Cara Menjalankan Aplikasi
+
+### 1. Instal Dependency
+
+```bash
+py -m pip install -r app/requirements.txt
+```
+
+### 2. Konfigurasi Environment Variable
+
+Contoh menggunakan PowerShell:
+
+```powershell
+$env:DATABASE_URL="postgresql://admin:password@localhost:5432/orders"
+$env:PAYMENT_API_KEY="testing_key"
+$env:PAYMENT_API_URL="https://api.paymentgateway.example.com"
+```
+
+### 3. Jalankan Aplikasi
+
+```powershell
+py app/fixed_app.py
+```
+
+## Hasil Pengujian
+
+Pengujian dilakukan menggunakan terminal Visual Studio Code dengan dua skenario:
+
+**Pengujian 1 — Menjalankan aplikasi dengan konfigurasi lengkap**
+
+Hasil: Aplikasi berhasil dijalankan dan menampilkan pesan konfigurasi database berhasil dimuat serta log aplikasi melalui standard output.
+
+**Pengujian 2 — Menghapus environment variable PAYMENT_API_KEY**
+
+Hasil: Aplikasi berhasil mendeteksi konfigurasi yang tidak tersedia dan menampilkan ValueError dengan pesan bahwa PAYMENT_API_KEY belum diatur.
+
+Screenshot hasil pengujian disimpan dalam folder `bukti/`.
+
+## Kesimpulan
+
+Berdasarkan hasil audit dan implementasi perbaikan, aplikasi `fixed_app.py` telah disesuaikan dengan tiga prinsip Twelve-Factor App yang menjadi fokus tugas, yaitu Codebase, Dependencies, dan Config.
+
+Perbaikan ini bertujuan meningkatkan konsistensi dependency, keamanan pengelolaan konfigurasi, serta mengurangi ketergantungan aplikasi terhadap lingkungan lokal developer.
 
 ## Rubrik Penilaian (Tugas 13)
 

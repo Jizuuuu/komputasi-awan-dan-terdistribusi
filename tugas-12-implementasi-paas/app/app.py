@@ -1,3 +1,4 @@
+
 """
 Tugas 12 - Aplikasi Flask sederhana untuk dideploy ke platform PaaS.
 """
@@ -8,23 +9,39 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-NAMA_KELOMPOK = "TODO: isi nama kelompok kalian"
+NAMA_KELOMPOK = "ZZEYF FAMS"
 
 
 @app.route("/")
 def index():
-    # TODO 1: kembalikan response yang menampilkan NAMA_KELOMPOK dan
-    # waktu server saat ini (datetime.datetime.now()).
-    return f"TODO: tampilkan info kelompok - {NAMA_KELOMPOK}"
+    waktu_server = datetime.datetime.now()
+
+    return f"""
+    <html>
+        <head>
+            <title>FoodGo - Tugas 12</title>
+        </head>
+        <body>
+            <h1>FoodGo - Implementasi PaaS</h1>
+            <h2>Kelompok: {NAMA_KELOMPOK}</h2>
+            <p>Waktu Server: {waktu_server}</p>
+            <p>Status aplikasi: Berjalan</p>
+            <a href="/health">Cek Health API</a>
+        </body>
+    </html>
+    """
 
 
 @app.route("/health")
 def health():
-    # TODO 2: kembalikan JSON status sehat, mis. {"status": "ok", "timestamp": ...}
-    return jsonify({"status": "TODO"})
+    waktu_server = datetime.datetime.now().isoformat()
+
+    return jsonify({
+        "status": "ok",
+        "timestamp": waktu_server
+    })
 
 
 if __name__ == "__main__":
-    # Platform PaaS umumnya menyediakan PORT lewat environment variable.
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)

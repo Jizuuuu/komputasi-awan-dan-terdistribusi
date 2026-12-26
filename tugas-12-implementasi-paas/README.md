@@ -36,6 +36,64 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
+##  Analisis 
+
+## 1. URL Aplikasi
+
+Aplikasi FoodGo berhasil dideploy dan dapat diakses melalui alamat berikut:
+
+*Halaman utama:*
+
+https://fadhilrizqadiyatma.pythonanywhere.com/
+
+*Health Check API:*
+
+https://fadhilrizqadiyatma.pythonanywhere.com/health
+
+Endpoint /health memberikan respons JSON yang berisi status aplikasi dan timestamp server. Hasil pengujian menunjukkan status ok.
+
+## 2. Fitur Aplikasi
+
+Aplikasi FoodGo memiliki dua endpoint utama:
+
+| Endpoint | Fungsi |
+|---|---|
+| / | Menampilkan nama aplikasi, nama kelompok, waktu server, dan status aplikasi. |
+| /health | Menampilkan status kesehatan aplikasi dalam format JSON beserta timestamp. |
+
+## 3. Implementasi dan Deployment
+
+Tahapan implementasi yang dilakukan:
+
+1. Melengkapi template aplikasi Flask pada file app.py.
+2. Menambahkan nama kelompok ZZEYF FAMS.
+3. Mengimplementasikan halaman utama dan endpoint /health.
+4. Menambahkan Flask dan Gunicorn pada requirements.txt.
+5. Melakukan pengujian aplikasi secara lokal melalui VS Code.
+6. Membuat akun PythonAnywhere menggunakan paket Beginner/Free.
+7. Mengunggah file aplikasi ke PythonAnywhere.
+8. Membuat virtual environment Python 3.11 dan menginstal seluruh dependensi.
+9. Mengatur konfigurasi WSGI untuk menghubungkan aplikasi Flask dengan server PythonAnywhere.
+10. Melakukan reload dan pengujian aplikasi melalui URL publik.
+
+## 4. Analisis Shared Responsibility
+
+Dalam implementasi PaaS, terdapat pembagian tanggung jawab antara pengembang aplikasi dan penyedia platform.
+
+| Aspek | Tanggung Jawab Pengembang | Tanggung Jawab Platform |
+|---|---|---|
+| Kode aplikasi | Menulis, mengembangkan, dan memperbaiki kode Flask. | Menyediakan lingkungan untuk menjalankan aplikasi. |
+| Library aplikasi | Menentukan dan mengelola dependensi Flask dan Gunicorn. | Menyediakan dukungan runtime Python. |
+| Sistem operasi | Tidak mengelola sistem operasi server. | Mengelola dan memelihara sistem operasi infrastruktur. |
+| Keamanan server | Menjaga keamanan kode dan dependensi aplikasi. | Mengelola keamanan infrastruktur dan pemeliharaan server. |
+| Web server | Mengatur aplikasi agar kompatibel dengan WSGI. | Menyediakan lingkungan hosting dan pengelolaan layanan web. |
+| Jaringan dan HTTPS | Memastikan aplikasi dapat diakses melalui URL yang diberikan. | Menyediakan infrastruktur jaringan dan fasilitas HTTPS sesuai layanan. |
+| Data aplikasi | Bertanggung jawab terhadap data dan logika aplikasi. | Menyediakan lingkungan penyimpanan sesuai layanan yang digunakan. |
+
+Pembagian tanggung jawab tersebut menunjukkan bahwa PaaS mengurangi pekerjaan pengelolaan infrastruktur, tetapi pengembang tetap bertanggung jawab terhadap kode, dependensi, dan keamanan aplikasi.
+
+## 
+
 ## Struktur Submission
 
 ```

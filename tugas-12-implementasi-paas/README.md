@@ -92,6 +92,51 @@ Dalam implementasi PaaS, terdapat pembagian tanggung jawab antara pengembang apl
 
 Pembagian tanggung jawab tersebut menunjukkan bahwa PaaS mengurangi pekerjaan pengelolaan infrastruktur, tetapi pengembang tetap bertanggung jawab terhadap kode, dependensi, dan keamanan aplikasi.
 
+## 5. Perbandingan PaaS dan IaaS
+
+Pada pendekatan IaaS seperti implementasi Tugas 11, pengembang memiliki kontrol lebih besar terhadap infrastruktur, tetapi juga harus mengelola sistem operasi, instalasi perangkat lunak, konfigurasi server, dan pemeliharaan sistem.
+
+Sementara itu, pada PaaS seperti PythonAnywhere, penyedia layanan mengelola sebagian besar infrastruktur sehingga pengembang dapat lebih berfokus pada aplikasi.
+
+| Aspek | PaaS | IaaS |
+|---|---|---|
+| Pengelolaan OS | Dikelola penyedia platform. | Dikelola pengguna. |
+| Instalasi web server | Infrastruktur web disediakan platform. | Pengguna menginstal dan mengonfigurasi sendiri. |
+| Patching keamanan OS | Dikelola platform. | Menjadi tanggung jawab pengguna. |
+| Konfigurasi deployment | Lebih sederhana melalui konfigurasi platform. | Lebih fleksibel tetapi membutuhkan konfigurasi lebih banyak. |
+| Kontrol infrastruktur | Terbatas sesuai layanan platform. | Lebih luas. |
+| Fleksibilitas | Mengikuti dukungan platform. | Lebih bebas dalam menentukan konfigurasi. |
+
+Berdasarkan implementasi FoodGo, PaaS lebih praktis untuk aplikasi Flask sederhana karena pengembang tidak perlu mengelola sistem operasi dan konfigurasi infrastruktur server secara langsung.
+
+## 6. Keterbatasan PaaS dan Kapan IaaS Lebih Tepat
+
+PaaS memiliki keterbatasan ketika aplikasi membutuhkan library sistem operasi khusus, driver tertentu, konfigurasi kernel, atau akses langsung terhadap komponen infrastruktur yang tidak didukung oleh penyedia platform.
+
+Jika kebutuhan tersebut tidak dapat dipenuhi oleh lingkungan PaaS, aplikasi mungkin tidak dapat berjalan dengan baik karena pengembang tidak memiliki akses penuh untuk mengubah sistem operasi atau memasang komponen khusus.
+
+Dalam kondisi tersebut, IaaS atau kontainer dengan konfigurasi khusus lebih tepat digunakan karena pengembang memiliki kontrol lebih besar terhadap sistem operasi, instalasi library, driver, dan konfigurasi lingkungan aplikasi.
+
+Dengan demikian, pemilihan PaaS atau IaaS perlu disesuaikan dengan kebutuhan teknis dan tingkat kontrol infrastruktur yang diperlukan aplikasi.
+
+## 7. Dokumentasi Bukti
+
+Dokumentasi proses implementasi dan deployment disimpan pada folder bukti/, meliputi:
+- Screenshot kode aplikasi Flask.
+- Screenshot pengujian aplikasi lokal.
+- Screenshot halaman utama FoodGo yang telah online.
+- Screenshot pengujian Health Check API.
+- Screenshot dashboard PythonAnywhere.
+- Screenshot konfigurasi dan proses deployment.
+
+## 8. Kesimpulan
+
+Implementasi Tugas 12 berhasil dilakukan dengan mengembangkan aplikasi FoodGo menggunakan Flask dan melakukan deployment melalui PythonAnywhere sebagai platform PaaS.
+
+Aplikasi berhasil diakses melalui URL publik dan endpoint /health memberikan respons dengan status ok.
+
+Melalui implementasi ini, dapat dipahami bahwa PaaS membantu pengembang mengurangi tanggung jawab pengelolaan infrastruktur server, sehingga lebih berfokus pada pengembangan aplikasi. Namun, PaaS memiliki keterbatasan dalam hal fleksibilitas konfigurasi sistem operasi dibandingkan IaaS.
+
 ## 
 
 ## Struktur Submission
